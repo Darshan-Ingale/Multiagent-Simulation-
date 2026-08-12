@@ -1,0 +1,13 @@
+stateDiagram-v2
+    [*] --> Patrolling
+
+    Patrolling --> Responding: Incident assigned
+    Responding --> OnScene: Arrive at incident
+    OnScene --> ToHospital: Primary unit picks up patient
+    OnScene --> Patrolling: Support unit released
+    ToHospital --> Handover: Arrive at hospital
+    Handover --> Patrolling: Patient handover complete
+
+    Responding --> Patrolling: Assignment cleared
+    ToHospital --> Patrolling: Vehicle removed after delivery
+    Handover --> Patrolling: Vehicle respawn / reset

@@ -1,0 +1,13 @@
+flowchart TD
+    Trainer["tools/train_dispatch_policy.py"] --> EpisodeLoop["Run N headless episodes"]
+    EpisodeLoop --> Launch["Call main simulation with\n--extensions-config experimental_features.json"]
+    Launch --> SimRun["Simulation Episode"]
+    SimRun --> Decision["RL chooses primary dispatcher action"]
+    Decision --> Completion["Incident completes or fails"]
+    Completion --> Reward["Reward computed from resolution,\ntransport, and hospital queue state"]
+    Reward --> Replay["Replay buffer updated"]
+    Replay --> QUpdate["Q-table update"]
+    QUpdate --> Checkpoint["Save checkpoint periodically"]
+    Checkpoint --> NextEpisode{"More episodes?"}
+    NextEpisode -->|Yes| EpisodeLoop
+    NextEpisode -->|No| LearnedPolicy["dispatch_policy_checkpoint.json"]

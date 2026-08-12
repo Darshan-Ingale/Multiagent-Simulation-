@@ -1,0 +1,639 @@
+{
+  "run": {
+    "seed": 11,
+    "max_steps": 260,
+    "ambulance_count": 4,
+    "responders_per_incident": 2,
+    "osm_path": "C:\\CitySimEmergency - Copy\\Pune1.osm",
+    "sumocfg_path": "C:\\CitySimEmergency - Copy\\city.sumocfg",
+    "experimental": {
+      "enabled": true,
+      "config_path": "C:\\CitySimEmergency - Copy\\experimental_features.json",
+      "steps_per_hour": 180,
+      "districts": 9,
+      "weather_enabled": true,
+      "congestion_enabled": true,
+      "demand_enabled": true,
+      "events_enabled": true,
+      "hospital_ops_enabled": true,
+      "rl_enabled": true
+    },
+    "started_at_utc": "2026-04-26T20:27:51.235499+00:00",
+    "completed_at_utc": "2026-04-26T20:27:55.600656+00:00",
+    "steps_executed": 260,
+    "completed_incidents": 0,
+    "open_incidents": 1,
+    "ambulances_in_fleet": 4
+  },
+  "events": [
+    {
+      "step": 0,
+      "type": "ambulance_spawned",
+      "ambulance_id": "amb_1",
+      "home_hospital_id": "hospital_1",
+      "home_hospital_name": "Badade Hospital",
+      "patrol_target_edge": "-53837796#0",
+      "source": "initial"
+    },
+    {
+      "step": 0,
+      "type": "ambulance_spawned",
+      "ambulance_id": "amb_2",
+      "home_hospital_id": "hospital_2",
+      "home_hospital_name": "Global hospital and research center",
+      "patrol_target_edge": "813481339#5",
+      "source": "initial"
+    },
+    {
+      "step": 0,
+      "type": "ambulance_spawned",
+      "ambulance_id": "amb_3",
+      "home_hospital_id": "hospital_3",
+      "home_hospital_name": "Ashwini Hospital, Pune",
+      "patrol_target_edge": "-447681404#4",
+      "source": "initial"
+    },
+    {
+      "step": 0,
+      "type": "ambulance_spawned",
+      "ambulance_id": "amb_4",
+      "home_hospital_id": "hospital_4",
+      "home_hospital_name": "Tongaonkar Hospital",
+      "patrol_target_edge": "-436394703#1",
+      "source": "initial"
+    },
+    {
+      "step": 147,
+      "type": "incident_created",
+      "incident_id": "incident_1",
+      "source": "poi",
+      "edge_id": "-446814400#2",
+      "severity": 2,
+      "responders_required": 3,
+      "district_id": "D12",
+      "weather": "clear"
+    },
+    {
+      "step": 147,
+      "type": "ambulance_assigned",
+      "incident_id": "incident_1",
+      "ambulance_id": "amb_2",
+      "role": "primary",
+      "score": 170.1,
+      "reason": "primary severity=2 eta=114 age=0 hotspot=4.8 exp=0.0; rl_state=h0|s2|dD12|wclear|c0|o1|eta3,4,5|cov0,0,0|scr6,5,4 choice=2"
+    },
+    {
+      "step": 147,
+      "type": "ambulance_assigned",
+      "incident_id": "incident_1",
+      "ambulance_id": "amb_1",
+      "role": "support",
+      "score": 177.05,
+      "reason": "support severity=2 eta=67 age=0 hotspot=4.8 exp=0.0"
+    },
+    {
+      "step": 147,
+      "type": "ambulance_assigned",
+      "incident_id": "incident_1",
+      "ambulance_id": "amb_3",
+      "role": "support",
+      "score": 151.55,
+      "reason": "support severity=2 eta=97 age=0 hotspot=4.8 exp=0.0"
+    },
+    {
+      "step": 214,
+      "type": "ambulance_arrived_scene",
+      "incident_id": "incident_1",
+      "ambulance_id": "amb_1",
+      "role": "support"
+    },
+    {
+      "step": 237,
+      "type": "ambulance_assigned",
+      "incident_id": "incident_1",
+      "ambulance_id": "amb_1",
+      "role": "support",
+      "score": 259.08,
+      "reason": "support severity=2 eta=25 age=90 hotspot=4.0 exp=0.0"
+    },
+    {
+      "step": 244,
+      "type": "ambulance_arrived_scene",
+      "incident_id": "incident_1",
+      "ambulance_id": "amb_1",
+      "role": "support"
+    },
+    {
+      "step": 244,
+      "type": "ambulance_arrived_scene",
+      "incident_id": "incident_1",
+      "ambulance_id": "amb_3",
+      "role": "support"
+    },
+    {
+      "step": 247,
+      "type": "ambulance_respawned",
+      "ambulance_id": "amb_1",
+      "home_hospital_id": "hospital_1",
+      "home_hospital_name": "Badade Hospital",
+      "patrol_target_edge": "446833689",
+      "reason": "Vehicle removed from network"
+    },
+    {
+      "step": 248,
+      "type": "ambulance_assigned",
+      "incident_id": "incident_1",
+      "ambulance_id": "amb_4",
+      "role": "support",
+      "score": 228.8,
+      "reason": "support severity=2 eta=65 age=101 hotspot=3.7 exp=0.0"
+    }
+  ],
+  "status_history": [
+    {
+      "step": 0,
+      "vehicles": 5,
+      "open_incidents": 0,
+      "active_ambulances": 0,
+      "top_hotspot_edge": null,
+      "top_hotspot_score": 0.0,
+      "operational_hour": 0,
+      "weather": "clear",
+      "active_events": []
+    },
+    {
+      "step": 30,
+      "vehicles": 20,
+      "open_incidents": 0,
+      "active_ambulances": 0,
+      "top_hotspot_edge": null,
+      "top_hotspot_score": 0.0,
+      "operational_hour": 0,
+      "weather": "clear",
+      "active_events": []
+    },
+    {
+      "step": 60,
+      "vehicles": 35,
+      "open_incidents": 0,
+      "active_ambulances": 0,
+      "top_hotspot_edge": null,
+      "top_hotspot_score": 0.0,
+      "operational_hour": 0,
+      "weather": "clear",
+      "active_events": []
+    },
+    {
+      "step": 90,
+      "vehicles": 49,
+      "open_incidents": 0,
+      "active_ambulances": 0,
+      "top_hotspot_edge": null,
+      "top_hotspot_score": 0.0,
+      "operational_hour": 0,
+      "weather": "clear",
+      "active_events": []
+    },
+    {
+      "step": 120,
+      "vehicles": 62,
+      "open_incidents": 0,
+      "active_ambulances": 0,
+      "top_hotspot_edge": null,
+      "top_hotspot_score": 0.0,
+      "operational_hour": 0,
+      "weather": "clear",
+      "active_events": []
+    },
+    {
+      "step": 150,
+      "vehicles": 67,
+      "open_incidents": 1,
+      "active_ambulances": 3,
+      "top_hotspot_edge": "-446814400#2",
+      "top_hotspot_score": 4.512,
+      "operational_hour": 0,
+      "weather": "clear",
+      "active_events": []
+    },
+    {
+      "step": 180,
+      "vehicles": 71,
+      "open_incidents": 1,
+      "active_ambulances": 3,
+      "top_hotspot_edge": "-446814400#2",
+      "top_hotspot_score": 4.24128,
+      "operational_hour": 1,
+      "weather": "clear",
+      "active_events": []
+    },
+    {
+      "step": 210,
+      "vehicles": 76,
+      "open_incidents": 1,
+      "active_ambulances": 3,
+      "top_hotspot_edge": "-446814400#2",
+      "top_hotspot_score": 3.9868031999999993,
+      "operational_hour": 1,
+      "weather": "clear",
+      "active_events": []
+    },
+    {
+      "step": 240,
+      "vehicles": 77,
+      "open_incidents": 1,
+      "active_ambulances": 3,
+      "top_hotspot_edge": "-446814400#2",
+      "top_hotspot_score": 3.7475950079999993,
+      "operational_hour": 1,
+      "weather": "clear",
+      "active_events": []
+    }
+  ],
+  "incidents": [
+    {
+      "incident_id": "incident_1",
+      "status": "dispatched",
+      "source": "poi",
+      "patient_vehicle_id": null,
+      "edge_id": "-446814400#2",
+      "lane_id": "-446814400#2_0",
+      "pos": 45.0,
+      "x": 9110.59,
+      "y": 3866.07,
+      "created_step": 147,
+      "severity": 2,
+      "responders_required": 3,
+      "hospital_id": null,
+      "hospital_name": null,
+      "first_assignment_step": 147,
+      "first_arrival_step": 214,
+      "picked_up_step": null,
+      "hospital_arrival_step": null,
+      "completed_step": null,
+      "resolution_steps": null,
+      "transport_steps": null,
+      "completion_mode": null,
+      "assignments": [
+        {
+          "ambulance_id": "amb_2",
+          "role": "primary",
+          "step": 147,
+          "score": 170.1,
+          "reason": "primary severity=2 eta=114 age=0 hotspot=4.8 exp=0.0; rl_state=h0|s2|dD12|wclear|c0|o1|eta3,4,5|cov0,0,0|scr6,5,4 choice=2",
+          "eta_due_step": 261
+        },
+        {
+          "ambulance_id": "amb_1",
+          "role": "support",
+          "step": 147,
+          "score": 177.05,
+          "reason": "support severity=2 eta=67 age=0 hotspot=4.8 exp=0.0",
+          "eta_due_step": 214
+        },
+        {
+          "ambulance_id": "amb_3",
+          "role": "support",
+          "step": 147,
+          "score": 151.55,
+          "reason": "support severity=2 eta=97 age=0 hotspot=4.8 exp=0.0",
+          "eta_due_step": 244
+        },
+        {
+          "ambulance_id": "amb_1",
+          "role": "support",
+          "step": 237,
+          "score": 259.08,
+          "reason": "support severity=2 eta=25 age=90 hotspot=4.0 exp=0.0",
+          "eta_due_step": 267
+        },
+        {
+          "ambulance_id": "amb_4",
+          "role": "support",
+          "step": 248,
+          "score": 228.8,
+          "reason": "support severity=2 eta=65 age=101 hotspot=3.7 exp=0.0",
+          "eta_due_step": 313
+        }
+      ],
+      "arrivals": [
+        {
+          "ambulance_id": "amb_1",
+          "role": "support",
+          "step": 214
+        },
+        {
+          "ambulance_id": "amb_1",
+          "role": "support",
+          "step": 244
+        },
+        {
+          "ambulance_id": "amb_3",
+          "role": "support",
+          "step": 244
+        }
+      ],
+      "district_id": "D12",
+      "operational_hour": 0,
+      "weather": "clear",
+      "district_weight": 0.9133,
+      "active_events": []
+    }
+  ],
+  "ambulances": [
+    {
+      "vehicle_id": "amb_1",
+      "home_hospital_id": "hospital_1",
+      "spawn_step": 0,
+      "assignments": 2,
+      "missions_completed": 0,
+      "respawns": 1,
+      "last_state": "patrolling",
+      "last_role": "idle",
+      "assigned_incident_id": null,
+      "target_hospital_id": null,
+      "patrol_target_edge": "-446814400#2",
+      "last_intent": "stage_hotspot",
+      "last_reason": "Stage on hotspot edge; heat=3.7, eta=91",
+      "memory": [
+        "24: Intent cover_hospital: Protect hospital corridor; gap=0.65, eta=24",
+        "44: Intent stage_grid: Balance city coverage; gap=1.14, eta=86",
+        "68: Intent cover_hospital: Protect hospital corridor; gap=0.77, eta=102",
+        "92: Intent cover_hospital: Protect hospital corridor; gap=0.73, eta=104",
+        "116: Intent cover_hospital: Protect hospital corridor; gap=0.75, eta=58",
+        "147: Intent respond_support: support severity=2 eta=67 age=0 hotspot=4.8 exp=0.0",
+        "214: Arrived at incident_1",
+        "236: Support completed for incident_1",
+        "237: Intent respond_support: support severity=2 eta=25 age=90 hotspot=4.0 exp=0.0",
+        "244: Arrived at incident_1",
+        "247: Vehicle removed from network; respawned at Badade Hospital",
+        "248: Intent stage_hotspot: Stage on hotspot edge; heat=3.7, eta=91"
+      ],
+      "home_hospital_name": "Badade Hospital",
+      "spawn_source": "initial",
+      "last_respawn_step": 247
+    },
+    {
+      "vehicle_id": "amb_2",
+      "home_hospital_id": "hospital_2",
+      "spawn_step": 0,
+      "assignments": 1,
+      "missions_completed": 0,
+      "respawns": 0,
+      "last_state": "responding",
+      "last_role": "primary",
+      "assigned_incident_id": "incident_1",
+      "target_hospital_id": null,
+      "patrol_target_edge": "-236675896#5",
+      "last_intent": "respond_primary",
+      "last_reason": "primary severity=2 eta=114 age=0 hotspot=4.8 exp=0.0; rl_state=h0|s2|dD12|wclear|c0|o1|eta3,4,5|cov0,0,0|scr6,5,4 choice=2",
+      "memory": [
+        "0: Spawned at Global hospital and research center",
+        "24: Intent cover_hospital: Protect hospital corridor; gap=0.66, eta=62",
+        "74: Intent stage_grid: Balance city coverage; gap=0.61, eta=111",
+        "98: Intent cover_hospital: Protect hospital corridor; gap=0.73, eta=80",
+        "122: Intent cover_hospital: Protect hospital corridor; gap=0.83, eta=67",
+        "147: Intent respond_primary: primary severity=2 eta=114 age=0 hotspot=4.8 exp=0.0; rl_state=h0|s2|dD12|wclear|c0|o1|eta3,4,5|cov0,0,0|scr6,5,4 choice=2"
+      ],
+      "home_hospital_name": "Global hospital and research center",
+      "spawn_source": "initial"
+    },
+    {
+      "vehicle_id": "amb_3",
+      "home_hospital_id": "hospital_3",
+      "spawn_step": 0,
+      "assignments": 1,
+      "missions_completed": 0,
+      "respawns": 0,
+      "last_state": "on_scene",
+      "last_role": "support",
+      "assigned_incident_id": "incident_1",
+      "target_hospital_id": null,
+      "patrol_target_edge": "1274490671#4",
+      "last_intent": "respond_support",
+      "last_reason": "support severity=2 eta=97 age=0 hotspot=4.8 exp=0.0",
+      "memory": [
+        "0: Spawned at Ashwini Hospital, Pune",
+        "24: Intent cover_hospital: Protect hospital corridor; gap=0.65, eta=61",
+        "114: Intent stage_grid: Balance city coverage; gap=1.28, eta=56",
+        "138: Intent cover_hospital: Protect hospital corridor; gap=0.73, eta=78",
+        "147: Intent respond_support: support severity=2 eta=97 age=0 hotspot=4.8 exp=0.0",
+        "244: Arrived at incident_1"
+      ],
+      "home_hospital_name": "Ashwini Hospital, Pune",
+      "spawn_source": "initial"
+    },
+    {
+      "vehicle_id": "amb_4",
+      "home_hospital_id": "hospital_4",
+      "spawn_step": 0,
+      "assignments": 1,
+      "missions_completed": 0,
+      "respawns": 0,
+      "last_state": "responding",
+      "last_role": "support",
+      "assigned_incident_id": "incident_1",
+      "target_hospital_id": null,
+      "patrol_target_edge": "-446814400#2",
+      "last_intent": "respond_support",
+      "last_reason": "support severity=2 eta=65 age=101 hotspot=3.7 exp=0.0",
+      "memory": [
+        "0: Spawned at Tongaonkar Hospital",
+        "24: Intent cover_hospital: Protect hospital corridor; gap=0.77, eta=69",
+        "48: Intent cover_hospital: Protect hospital corridor; gap=0.69, eta=83",
+        "96: Intent cover_hospital: Protect hospital corridor; gap=0.74, eta=62",
+        "168: Intent stage_hotspot: Stage on hotspot edge; heat=4.5, eta=116",
+        "248: Intent respond_support: support severity=2 eta=65 age=101 hotspot=3.7 exp=0.0"
+      ],
+      "home_hospital_name": "Tongaonkar Hospital",
+      "spawn_source": "initial"
+    }
+  ],
+  "experimental": {
+    "summary": {
+      "enabled": true,
+      "config_path": "C:\\CitySimEmergency - Copy\\experimental_features.json",
+      "steps_per_hour": 180,
+      "districts": 9,
+      "weather_enabled": true,
+      "congestion_enabled": true,
+      "demand_enabled": true,
+      "events_enabled": true,
+      "hospital_ops_enabled": true,
+      "rl_enabled": true
+    },
+    "step": 260,
+    "operational_hour": 1,
+    "weather": "clear",
+    "active_events": [],
+    "districts": [
+      {
+        "district_id": "D00",
+        "row": 0,
+        "col": 0,
+        "incident_prior": 1.0167,
+        "population_density": 0.96,
+        "commuter_pressure": 1.0333,
+        "elder_ratio": 1.18,
+        "socioeconomic_risk": 0.9,
+        "demographic_multiplier": 1.0103
+      },
+      {
+        "district_id": "D01",
+        "row": 0,
+        "col": 1,
+        "incident_prior": 1.1333,
+        "population_density": 1.2333,
+        "commuter_pressure": 1.2167,
+        "elder_ratio": 0.9667,
+        "socioeconomic_risk": 0.9625,
+        "demographic_multiplier": 1.1217
+      },
+      {
+        "district_id": "D02",
+        "row": 0,
+        "col": 2,
+        "incident_prior": 1.0167,
+        "population_density": 1.0667,
+        "commuter_pressure": 1.0333,
+        "elder_ratio": 1.0833,
+        "socioeconomic_risk": 1.025,
+        "demographic_multiplier": 1.0533
+      },
+      {
+        "district_id": "D10",
+        "row": 1,
+        "col": 0,
+        "incident_prior": 1.1333,
+        "population_density": 1.2333,
+        "commuter_pressure": 1.2167,
+        "elder_ratio": 0.9667,
+        "socioeconomic_risk": 0.9625,
+        "demographic_multiplier": 1.1217
+      },
+      {
+        "district_id": "D11",
+        "row": 1,
+        "col": 1,
+        "incident_prior": 1.35,
+        "population_density": 1.28,
+        "commuter_pressure": 1.34,
+        "elder_ratio": 0.85,
+        "socioeconomic_risk": 1.04,
+        "demographic_multiplier": 1.161
+      },
+      {
+        "district_id": "D12",
+        "row": 1,
+        "col": 2,
+        "incident_prior": 1.18,
+        "population_density": 1.2333,
+        "commuter_pressure": 1.2167,
+        "elder_ratio": 0.9667,
+        "socioeconomic_risk": 1.0875,
+        "demographic_multiplier": 1.1467
+      },
+      {
+        "district_id": "D20",
+        "row": 2,
+        "col": 0,
+        "incident_prior": 1.0167,
+        "population_density": 1.0667,
+        "commuter_pressure": 1.0333,
+        "elder_ratio": 1.0833,
+        "socioeconomic_risk": 1.025,
+        "demographic_multiplier": 1.0533
+      },
+      {
+        "district_id": "D21",
+        "row": 2,
+        "col": 1,
+        "incident_prior": 1.12,
+        "population_density": 1.2333,
+        "commuter_pressure": 1.2167,
+        "elder_ratio": 0.9667,
+        "socioeconomic_risk": 1.0875,
+        "demographic_multiplier": 1.1467
+      },
+      {
+        "district_id": "D22",
+        "row": 2,
+        "col": 2,
+        "incident_prior": 1.0167,
+        "population_density": 1.0667,
+        "commuter_pressure": 1.0333,
+        "elder_ratio": 1.06,
+        "socioeconomic_risk": 1.16,
+        "demographic_multiplier": 1.0757
+      }
+    ],
+    "hospitals": [
+      {
+        "hospital_id": "hospital_1",
+        "hospital_name": "Badade Hospital",
+        "district_id": "D02",
+        "bed_capacity": 52,
+        "occupied_beds": 20,
+        "staff_capacity": 15,
+        "staff_load": 5.52,
+        "queue_length": 0,
+        "completed_handovers": 0,
+        "max_queue_seen": 0,
+        "base_handover_multiplier": 0.78
+      },
+      {
+        "hospital_id": "hospital_2",
+        "hospital_name": "Global hospital and research center",
+        "district_id": "D02",
+        "bed_capacity": 60,
+        "occupied_beds": 23,
+        "staff_capacity": 16,
+        "staff_load": 5.888,
+        "queue_length": 0,
+        "completed_handovers": 0,
+        "max_queue_seen": 0,
+        "base_handover_multiplier": 1.0
+      },
+      {
+        "hospital_id": "hospital_3",
+        "hospital_name": "Ashwini Hospital, Pune",
+        "district_id": "D02",
+        "bed_capacity": 68,
+        "occupied_beds": 26,
+        "staff_capacity": 15,
+        "staff_load": 5.52,
+        "queue_length": 0,
+        "completed_handovers": 0,
+        "max_queue_seen": 0,
+        "base_handover_multiplier": 1.22
+      },
+      {
+        "hospital_id": "hospital_4",
+        "hospital_name": "Tongaonkar Hospital",
+        "district_id": "D02",
+        "bed_capacity": 52,
+        "occupied_beds": 20,
+        "staff_capacity": 16,
+        "staff_load": 5.888,
+        "queue_length": 0,
+        "completed_handovers": 0,
+        "max_queue_seen": 0,
+        "base_handover_multiplier": 0.78
+      }
+    ],
+    "pending_dispatch_decisions": 1,
+    "rl": {
+      "algorithm": "tabular_q_learning",
+      "states": 1,
+      "epsilon": 0.18,
+      "total_updates": 0,
+      "total_decisions": 1,
+      "total_training_rewards": 0.0,
+      "replay": {
+        "capacity": 4096,
+        "size": 0
+      },
+      "checkpoint_path": "C:\\CitySimEmergency - Copy\\dispatch_policy_checkpoint.json"
+    }
+  }
+}

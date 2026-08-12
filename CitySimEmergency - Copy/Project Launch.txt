@@ -1,0 +1,20 @@
+Project Launch
+ 
+KPI Dashboard
+
+cd "C:\CitySimEmergency - Copy"
+python -m notebook
+
+Project Main
+cd "C:\CitySimEmergency - Copy"
+python control.py
+
+RL Experimental
+cd "C:\CitySimEmergency - Copy"
+python control.py --extensions-config experimental_features.json
+
+without UI
+python control.py --nogui --steps 700 --extensions-config experimental_features.json
+
+Simulation Trainer
+python tools\train_dispatch_policy.py --episodes 5 --steps 900 --extensions-config experimental_features.json

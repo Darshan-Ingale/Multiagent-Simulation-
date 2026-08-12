@@ -1,0 +1,170 @@
+{
+  "enabled": true,
+  "operational_clock": {
+    "steps_per_hour": 180
+  },
+  "weather": {
+    "enabled": true,
+    "schedule": [
+      {
+        "name": "clear",
+        "from_hour": 0,
+        "to_hour": 6,
+        "travel_multiplier": 1.0,
+        "incident_multiplier": 0.9
+      },
+      {
+        "name": "morning_haze",
+        "from_hour": 6,
+        "to_hour": 10,
+        "travel_multiplier": 1.09,
+        "incident_multiplier": 1.08
+      },
+      {
+        "name": "heat",
+        "from_hour": 10,
+        "to_hour": 16,
+        "travel_multiplier": 1.03,
+        "incident_multiplier": 1.02
+      },
+      {
+        "name": "rain",
+        "from_hour": 16,
+        "to_hour": 21,
+        "travel_multiplier": 1.2,
+        "incident_multiplier": 1.3
+      },
+      {
+        "name": "clear",
+        "from_hour": 21,
+        "to_hour": 24,
+        "travel_multiplier": 1.0,
+        "incident_multiplier": 0.95
+      }
+    ]
+  },
+  "congestion": {
+    "enabled": true,
+    "hourly_profile": {
+      "0": 0.9,
+      "1": 0.88,
+      "2": 0.86,
+      "3": 0.86,
+      "4": 0.9,
+      "5": 0.98,
+      "6": 1.08,
+      "7": 1.22,
+      "8": 1.36,
+      "9": 1.24,
+      "10": 1.08,
+      "11": 1.02,
+      "12": 1.0,
+      "13": 1.04,
+      "14": 1.08,
+      "15": 1.14,
+      "16": 1.22,
+      "17": 1.34,
+      "18": 1.42,
+      "19": 1.3,
+      "20": 1.12,
+      "21": 1.0,
+      "22": 0.95,
+      "23": 0.92
+    }
+  },
+  "demand": {
+    "enabled": true,
+    "district_rows": 3,
+    "district_cols": 3,
+    "district_prior_overrides": {
+      "D11": 1.35,
+      "D12": 1.18,
+      "D21": 1.12
+    },
+    "demographic_overrides": {
+      "D00": {
+        "elder_ratio": 1.18,
+        "population_density": 0.96
+      },
+      "D11": {
+        "population_density": 1.28,
+        "commuter_pressure": 1.34,
+        "socioeconomic_risk": 1.04
+      },
+      "D22": {
+        "socioeconomic_risk": 1.16,
+        "elder_ratio": 1.06
+      }
+    }
+  },
+  "events": {
+    "enabled": true,
+    "surges": [
+      {
+        "event_id": "stadium_evening",
+        "district_id": "D11",
+        "start_hour": 17,
+        "end_hour": 21,
+        "incident_multiplier": 1.38,
+        "congestion_multiplier": 1.32,
+        "severity_boost_probability": 0.22
+      },
+      {
+        "event_id": "market_morning",
+        "district_id": "D21",
+        "start_hour": 8,
+        "end_hour": 11,
+        "incident_multiplier": 1.2,
+        "congestion_multiplier": 1.16,
+        "severity_boost_probability": 0.14
+      }
+    ]
+  },
+  "hospitals": {
+    "enabled": true,
+    "default_bed_capacity": 52,
+    "default_staff_capacity": 15,
+    "starting_bed_occupancy_ratio": 0.44,
+    "starting_staff_load_ratio": 0.4,
+    "hourly_discharge_ratio": 0.05,
+    "hourly_staff_recovery_ratio": 0.08,
+    "queue_penalty_weight": 24.0,
+    "bed_penalty_weight": 46.0,
+    "staff_penalty_weight": 26.0,
+    "base_handover_variation": 0.22,
+    "hospital_overrides": {}
+  },
+  "rl": {
+    "enabled": true,
+    "end_to_end_enabled": true,
+    "dispatch_top_k_actions": 3,
+    "patrol_top_k_actions": 4,
+    "hospital_top_k_actions": 3,
+    "alpha": 0.22,
+    "gamma": 0.92,
+    "epsilon": 0.18,
+    "epsilon_decay": 0.996,
+    "min_epsilon": 0.05,
+    "replay_capacity": 4096,
+    "replay_batch_size": 12,
+    "checkpoint_every_updates": 8,
+    "dispatch_checkpoint_path": "dispatch_policy_checkpoint.json",
+    "patrol_checkpoint_path": "patrol_policy_checkpoint.json",
+    "hospital_checkpoint_path": "hospital_policy_checkpoint.json",
+    "reward_dispatch_completion_bonus": 160.0,
+    "reward_dispatch_resolution_weight": -0.42,
+    "reward_dispatch_transport_weight": -0.12,
+    "reward_dispatch_queue_weight": -6.0,
+    "reward_dispatch_failure_penalty": -70.0,
+    "reward_patrol_activation_bonus": 60.0,
+    "reward_patrol_eta_weight": -0.38,
+    "reward_patrol_wait_weight": -0.12,
+    "reward_patrol_primary_bonus": 18.0,
+    "reward_patrol_replan_weight": -0.05,
+    "reward_hospital_completion_bonus": 95.0,
+    "reward_hospital_transport_weight": -0.18,
+    "reward_hospital_handover_weight": -0.3,
+    "reward_hospital_queue_weight": -8.0,
+    "reward_hospital_failure_penalty": -48.0
+  }
+}

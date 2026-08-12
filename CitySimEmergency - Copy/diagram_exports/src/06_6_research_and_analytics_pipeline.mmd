@@ -1,0 +1,26 @@
+flowchart LR
+    Simulation["Simulation Run"] --> Metrics["simulation_metrics.json"]
+
+    subgraph MetricGroups["Metric Groups"]
+        RunMeta["Run Metadata"]
+        Events["Lifecycle Events"]
+        Status["Status History"]
+        IncidentRecords["Per-incident Records"]
+        AmbulanceRecords["Per-ambulance Records"]
+        ExperimentalState["Experimental Snapshot"]
+    end
+
+    Metrics --> RunMeta
+    Metrics --> Events
+    Metrics --> Status
+    Metrics --> IncidentRecords
+    Metrics --> AmbulanceRecords
+    Metrics --> ExperimentalState
+
+    Metrics --> Dashboard["simulation_kpi_dashboard.ipynb"]
+    Dashboard --> KPI["KPI Cards"]
+    Dashboard --> Charts["Severity / Load / Mission Charts"]
+    Dashboard --> Tables["Incident and Ambulance Tables"]
+
+    Metrics --> Paper["Research Paper / Thesis"]
+    Paper --> Findings["Methodology, Results, and Discussion"]

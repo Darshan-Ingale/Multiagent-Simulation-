@@ -1,0 +1,68 @@
+flowchart LR
+    User["Researcher / Operator"] --> CLI["CLI Entry Point\ncontrol.py"]
+    CLI --> App["Main Simulation Controller\nemergency_sim/app.py"]
+
+    subgraph Scenario["Scenario Assets"]
+        OSM["Pune1.osm"]
+        Net["city.net.xml"]
+        Poly["osm.poly.xml"]
+        Trips["trips.trips.xml"]
+        Routes["routes.rou.xml"]
+        Config["city.sumocfg"]
+    end
+
+    subgraph Offline["Offline Asset Pipeline"]
+        Rebuild["tools/rebuild_assets.py"]
+        Netconvert["SUMO netconvert"]
+        Polyconvert["SUMO polyconvert"]
+        RandomTrips["SUMO randomTrips.py"]
+        Duarouter["SUMO duarouter"]
+    end
+
+    OSM --> Rebuild
+    Rebuild --> Netconvert --> Net
+    Rebuild --> Polyconvert --> Poly
+    Rebuild --> RandomTrips --> Trips
+    Rebuild --> Duarouter --> Routes
+    Config --> App
+    Net --> App
+    Poly --> App
+    Routes --> App
+    OSM --> MapTools["Map and Hospital Utilities\nemergency_sim/map_tools.py"]
+    Net --> MapTools
+    MapTools --> App
+
+    subgraph Runtime["Runtime Subsystems"]
+        Dispatch["Dispatch Logic"]
+        Patrol["Patrol / Rebalancing Logic"]
+        Incidents["Incident Generation"]
+        Hospitals["Hospital Selection and Handover"]
+        Green["Green Corridor Controller"]
+        Metrics["Metrics Export"]
+    end
+
+    App --> Dispatch
+    App --> Patrol
+    App --> Incidents
+    App --> Hospitals
+    App --> Green
+    App --> Metrics
+
+    subgraph SUMO["SUMO Runtime"]
+        TraCI["TraCI API"]
+        SumoCore["sumo / sumo-gui"]
+        Vehicles["Civilian Vehicles"]
+        Ambulances["Ambulance Vehicles"]
+        POIs["Hospitals / Incidents / Patients"]
+        TLS["Traffic Lights"]
+    end
+
+    App <--> TraCI
+    TraCI <--> SumoCore
+    SumoCore --> Vehicles
+    SumoCore --> Ambulances
+    SumoCore --> POIs
+    SumoCore --> TLS
+
+    Metrics --> MetricsFile["simulation_metrics.json"]
+    MetricsFile --> Dashboard["simulation_kpi_dashboard.ipynb"]

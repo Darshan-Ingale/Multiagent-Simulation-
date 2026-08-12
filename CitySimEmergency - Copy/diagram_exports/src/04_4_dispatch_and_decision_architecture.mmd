@@ -1,0 +1,44 @@
+flowchart LR
+    subgraph Inputs["Dispatch Inputs"]
+        Severity["Incident Severity"]
+        Age["Incident Age"]
+        Hotspot["Hotspot Score"]
+        ETA["Estimated Travel Time"]
+        Experience["Ambulance Experience"]
+        Coverage["Coverage Pressure"]
+        Experimental["Experimental Modifiers\noptional"]
+    end
+
+    subgraph Baseline["Baseline Dispatch Layer"]
+        Score["Score Incident Option"]
+        Rank["Rank Bids"]
+        Assign["Assign Primary / Support Units"]
+    end
+
+    Severity --> Score
+    Age --> Score
+    Hotspot --> Score
+    ETA --> Score
+    Experience --> Score
+    Coverage --> Score
+    Experimental --> Score
+    Score --> Rank
+    Rank --> Assign
+
+    subgraph ExperimentalRL["Experimental RL Primary Dispatch\noptional"]
+        Candidates["Top Heuristic Candidates"]
+        Env["Dispatch Gym-style Environment"]
+        Policy["Tabular Q-learning Policy"]
+        Replay["Replay Buffer"]
+        Reward["Completion Reward Update"]
+        Checkpoint["dispatch_policy_checkpoint.json"]
+    end
+
+    Rank --> Candidates
+    Candidates --> Env
+    Env --> Policy
+    Policy --> Assign
+    Assign --> Reward
+    Reward --> Replay
+    Replay --> Policy
+    Policy --> Checkpoint

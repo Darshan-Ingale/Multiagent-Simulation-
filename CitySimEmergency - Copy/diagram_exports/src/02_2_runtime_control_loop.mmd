@@ -1,0 +1,26 @@
+flowchart TD
+    Start["Start Simulation\nmain() in app.py"] --> Launch["Launch sumo or sumo-gui with TraCI"]
+    Launch --> Bootstrap["Bootstrap"]
+    Bootstrap --> VehicleTypes["Define ambulance vehicle type"]
+    VehicleTypes --> PublishHospitals["Publish hospital POIs"]
+    PublishHospitals --> SpawnAmbulances["Spawn ambulance fleet"]
+    SpawnAmbulances --> Loop["Per-step simulation loop"]
+
+    Loop --> Step["traci.simulationStep()"]
+    Step --> ExperimentalTick["Experimental layer tick\noptional"]
+    ExperimentalTick --> Hotspots["Decay hotspot memory"]
+    Hotspots --> IncidentCheck["Maybe create new incident"]
+    IncidentCheck --> Dispatch["Dispatch open incidents"]
+    Dispatch --> Patrol["Reposition idle ambulances"]
+    Patrol --> AmbulanceTick["Tick each ambulance state machine"]
+    AmbulanceTick --> Green["Update green corridor signals"]
+    Green --> Cleanup["Cleanup finished incidents"]
+    Cleanup --> Status["Record / print status snapshot"]
+    Status --> Continue{"More steps?"}
+    Continue -->|Yes| Loop
+    Continue -->|No| Shutdown["Shutdown"]
+
+    Shutdown --> RestoreTLS["Restore traffic-light programs"]
+    RestoreTLS --> SavePolicy["Save experimental RL checkpoint\nif enabled"]
+    SavePolicy --> Flush["Flush metrics to JSON"]
+    Flush --> Close["Close TraCI session"]

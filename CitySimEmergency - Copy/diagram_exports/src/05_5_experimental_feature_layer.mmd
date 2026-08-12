@@ -1,0 +1,40 @@
+flowchart TD
+    Config["experimental_features.json"] --> Experimental["ExperimentalController\nemergency_sim/experimental.py"]
+
+    subgraph Demand["Demand and Environment Modeling"]
+        Clock["Operational Clock\nsteps -> hour"]
+        Weather["Weather Windows"]
+        Congestion["Hourly Congestion Profile"]
+        Districts["District Grid and Priors"]
+        Demographics["Demographic Weighting"]
+        Events["Crowd Surge Events"]
+    end
+
+    subgraph HospitalOps["Hospital Operations Modeling"]
+        Beds["Bed Occupancy"]
+        Staff["Staff Load"]
+        Queue["Ambulance Queue"]
+        Handover["Dynamic Handover Duration"]
+    end
+
+    subgraph RL["RL Dispatch Layer"]
+        DispatchEnv["Gym-style Dispatch Observation"]
+        QPolicy["Q-learning Policy"]
+        Buffer["Replay Buffer"]
+        Train["Episode-based Training"]
+    end
+
+    Experimental --> Clock
+    Experimental --> Weather
+    Experimental --> Congestion
+    Experimental --> Districts
+    Experimental --> Demographics
+    Experimental --> Events
+    Experimental --> Beds
+    Experimental --> Staff
+    Experimental --> Queue
+    Experimental --> Handover
+    Experimental --> DispatchEnv
+    Experimental --> QPolicy
+    Experimental --> Buffer
+    Experimental --> Train

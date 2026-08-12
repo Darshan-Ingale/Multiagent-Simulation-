@@ -1,0 +1,11 @@
+flowchart LR
+    Baseline["Baseline Simulation\ncontrol.py -> app.py"] --> Normal["Default Heuristic Mode"]
+    Config["experimental_features.json"] --> Flag["--extensions-config"]
+    Flag --> Experimental["Experimental Layer Enabled"]
+
+    Normal --> Rollback["Rollback-safe boundary"]
+    Experimental --> Rollback
+
+    Rollback --> Option1["Run without --extensions-config"]
+    Rollback --> Option2["Set enabled = false in experimental_features.json"]
+    Rollback --> Option3["Ignore training tools and checkpoint files"]
